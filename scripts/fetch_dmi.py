@@ -1,7 +1,7 @@
 """Hämtar från DMI: prognos för lutningen genom Öresund och uppmätt vind vid Drogden fyr.
 
     python3 scripts/fetch_dmi.py           # prognos -> data/prognos.json (en gång per modellkörning)
-    python3 scripts/fetch_dmi.py vind      # vind -> data/vind.json (varje timme)
+    python3 scripts/fetch_dmi.py vind      # vind -> data/vind.json (varje timme, läggs in i current.json vid uppladdningen)
 
 Vind: DMI:s väderstation 06183 Drogden fyr mitt i sundet, tiominutersmedel 10 m över havet. Riktningen är
 varifrån det blåser, i grader. Det senaste dygnet sparas, en mätning per hel timme.

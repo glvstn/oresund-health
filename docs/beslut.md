@@ -2,6 +2,10 @@
 
 Nyast överst. Varje beslut: vad, varför, och vad det påverkar.
 
+## 2026-12-06
+
+- **Färre uppladdningar till Vercel Blob.** Varje timkörning laddade upp fem filer, cirka 3 600 avancerade operationer i månaden mot gratisnivåns 2 000 (varning vid 75 % den 6 december). Nu laddas klorofyll, klarhet och prognos bara upp när de hämtats på nytt, inte när de kommer ur cachen, och vinden ligger i `current.json` (fältet `vind`) i stället för en egen fil. Cirka 30 uppladdningar per dygn, runt 900 i månaden. Lägg inte till fler filer som laddas upp varje timme utan att räkna på gränsen.
+
 ## 2026-11-24
 
 - **Klarhet under Vitala värden, inte siktdjup.** Copernicus KD490 (hur fort ljuset avtar) visas som djupet där hälften av ljuset finns kvar, ln 2 / KD490. Omräkningen följer av definitionen. En omräkning till siktdjup vore en empirisk tumregel (princip 2) och görs inte. Samma ruta, molnkrav och säsong som klorofyll: siktdjupet i SHARK-proven ligger kring 6 m hela året, men KD490 är 2 till 5 gånger högre november till februari. Inget betyg.

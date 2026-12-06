@@ -1134,7 +1134,6 @@ footer { color: var(--note); font-size: 13px; padding: 0 4px; }
   function loadSide() {
     getJson('data/prognos.json').then((d) => { if (d) prognos = d; if (state) render(); });
     getJson('data/klarhet.json').then((d) => { if (d) klar = d; if (state) render(); });
-    getJson('data/vind.json').then((d) => { if (d) vind = d; if (state) render(); });
     getJson('data/klorofyll.json').then((d) => { if (d) chl = d; if (state) render(); });
   }
   loadSide();
@@ -1143,7 +1142,7 @@ footer { color: var(--note); font-size: 13px; padding: 0 4px; }
 
   fetch('data/current.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { state = toPercent(d); render(); })
+    .then((d) => { state = toPercent(d); vind = d.vind ?? null; render(); })
     .catch(() => fail('Mätningarna gick inte att läsa just nu. Försök igen om en stund.'));
 
   // En öppen flik frågar vår egen cache (Vercel Blob, aldrig SMHI) efter ny data. Uppladdningen startar xx:17
@@ -1155,7 +1154,7 @@ footer { color: var(--note); font-size: 13px; padding: 0 4px; }
     if (document.hidden || Date.now() - lastCheck < 60e3) return;
     lastCheck = Date.now();
     const d = await getJson('data/current.json');
-    if (d && (!state || d.meta.fetched !== state.meta.fetched)) { state = toPercent(d); loadSide(); }
+    if (d && (!state || d.meta.fetched !== state.meta.fetched)) { state = toPercent(d); vind = d.vind ?? null; loadSide(); }
     if (state) render();
   }
   function scheduleCheck() {

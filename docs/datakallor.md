@@ -43,7 +43,7 @@ Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsi
 
 ### DMI, danska oceanografiska observationer
 - Vattenstånd och vattentemperatur var 10:e minut. OGC API, ingen nyckel sedan 2 december 2025.
-- Vind används sedan 2026-11-24 (`scripts/fetch_dmi.py vind`): väderstationen 06183 Drogden fyr, `opendataapi.dmi.dk/v2/metObs`, parametrarna `wind_speed` och `wind_dir` (tiominutersmedel, riktning varifrån det blåser). Hämtas varje timme, en mätning per hel timme sparas.
+- Vind används sedan 2026-11-24 (`scripts/fetch_dmi.py vind`): väderstationen 06183 Drogden fyr, `opendataapi.dmi.dk/v2/metObs`, parametrarna `wind_speed` och `wind_dir` (tiominutersmedel, riktning varifrån det blåser). Hämtas varje timme, en mätning per hel timme sparas. Laddas upp som fältet `vind` i `current.json`, ingen egen fil.
 - Licens: CC BY 4.0, kommersiellt tillåtet. Källa: DMI.
 
 ### DMI, prognos från havsmodellen DKSS
