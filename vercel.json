@@ -21,5 +21,6 @@
       "source": "/data/klarhet.json",
       "destination": "https://qxtjo5ouutomqllw.public.blob.vercel-storage.com/oresund/klarhet.json"
     }
-  ]
+  ],
+  "cleanUrls": true
 }
