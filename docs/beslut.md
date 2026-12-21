@@ -2,6 +2,15 @@
 
 Nyast överst. Varje beslut: vad, varför, och vad det påverkar.
 
+## 2026-12-21
+
+- **Kartan blir en egen sida, `/karta`, ett test och inte en del av dashboarden.** Inspirerad av Living Stockholm men mycket enklare: en 2D-karta över sundet som visar var datakällorna mäter, vattenflödet och fartygstrafiken. Inte byggd för naturum, bara för att pröva idén. Dashboarden ändras inte och länkar till kartan först när den håller.
+- **Simulering är tillåten på kartan, om den syns.** Kartan har tre visuella lägen, som en växel liknande den på Vitala värden: Uppmätt (stationernas värden, vinden), Modellerat (DMI:s strömprognos) och Illustrerat (animationer som visar ett verkligt mönster men inte verkliga enskilda båtar eller vattenpartiklar). Varje lager säger vilket läge det har. Illustrerat får aldrig se ut som uppmätt (princip 5). Gäller bara kartan, dashboardens kort visar fortfarande bara uppmätta och modellerade värden.
+- **2D, inte 3D.** Havet är platt och 3D tillför lite. En lätt lutad 2D-vy räcker och fungerar bättre på mobil.
+- **Den danska kusten syns.** Kartan visar hela sundet med danska stranden, även om nästan alla mätpunkter är svenska. Att de danska mätpunkterna saknas ska synas, inte döljas.
+- **Fas 1 och 2 först.** Fas 1: baskarta från OpenStreetMap (inte OSM:s egna brickor, de får inte användas för appar) och en markör per datakälla med senaste värdet ur `current.json`. Fas 2: illustrerat vattenflöde, partiklar som rör sig åt det håll och i den takt som lutningen Skanör minus Viken säger. Modellerat flöde från DMI:s rutnät och fartyg väntar.
+- **Fartyg: ingen live-källa än.** OpenWaters undersökt: live AIS via websocket, gratisnivå 50 fartyg, men täckningen i Öresund är okänd och villkoren beror på källan (frivilliga mottagare är ODbL, AISHub förbjuder att positioner lämnas vidare). aisstream.io stänger 31 december 2026. Förstahand är illustrerad trafik efter HELCOM:s årssiffra, därefter en verklig dag ur Sjöfartsstyrelsens AIS-dygnsfiler (cirka tre dygn gamla).
+
 ## 2026-12-06
 
 - **Färre uppladdningar till Vercel Blob.** Varje timkörning laddade upp fem filer, cirka 3 600 avancerade operationer i månaden mot gratisnivåns 2 000 (varning vid 75 % den 6 december). Nu laddas klorofyll, klarhet och prognos bara upp när de hämtats på nytt, inte när de kommer ur cachen, och vinden ligger i `current.json` (fältet `vind`) i stället för en egen fil. Cirka 30 uppladdningar per dygn, runt 900 i månaden. Lägg inte till fler filer som laddas upp varje timme utan att räkna på gränsen.
