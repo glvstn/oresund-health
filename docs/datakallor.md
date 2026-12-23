@@ -1,6 +1,6 @@
 # Datakällor
 
-Uppdaterad 2026-11-22. Kontrollera villkoren igen innan sajten publiceras.
+Uppdaterad 2026-12-23. Datumen vid varje källa säger när villkoren lästes. Kontrollera dem igen då och då, och alltid innan en ny källa tas i bruk.
 
 ## Används
 
@@ -24,8 +24,7 @@ Parametrar (nyckel): 1 våghöjd, 2 strömriktning, 3 strömhastighet (cm/s), 4 
 
 Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsingborg.
 
-## SHARK, SMHI:s havsarkiv (används för näringsämnen)
-
+### SHARK, SMHI:s havsarkiv (näringsämnen)
 - Näringsämnen och klorofyll vid ÖVF 5:2 Klagshamn (55,513 N, 12,881 E, 7 m djup). Provtas varje månad på 0,5 och cirka 5,5 m av NIRAS på uppdrag av Öresunds vattenvårdsförbund (kontrollprogram 2021).
 - Licens: CC0. SHARK vill att man anger att datat laddats ner från SMHI:s nationella oceanografiska datacentrum och samlats in inom svensk samordnad havsövervakning av beställaren eller utföraren.
 - REST-API på `shark.smhi.se/api` (dokumentation `/api/docs/`). Gamla `sharkdata.smhi.se` finns inte längre. Ett anrop tar ungefär en minut.
@@ -33,21 +32,13 @@ Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsi
 - Hämtas för hand med `npm run naring` ungefär en gång per år, resultatet `app/naring.json` checkas in.
 - Förbundets månadsrapporter (oresunds-vvf.se) kommer en månad efter provtagning men innehåller bara text, inga värden, och har ingen angiven licens. Frågat om tillstånd och tabeller (utkast till mejl 2026-11-23).
 
-## HELCOM, AIS-passager (används för sjöfart)
-
-- Lager "AIS passage line crossings by ship type", `maps.helcom.fi/arcgis/rest/services/MADS/Shipping/MapServer/0`, linjen som heter "Drogden" men går Stevns till Falsterbo (södra infarten). Per år och typ (last, passagerare, tank, övrigt, totalt) 2006 till 2020. Uppdateras inte längre.
-- Licens enligt metadataposten (`metadata.helcom.fi`, post 4987669b-262e-46ef-8800-3ccfb3b93313): fri att använda med källangivelse, ingen begränsning av allmän åtkomst. Källangivelse enligt HELCOM: "[Datamängd], [år]. HELCOM Map and Data Service. https://maps.helcom.fi".
-- Siffrorna ligger statiskt i `app/index.html` (konstanten `SHIPS`). Ingen hämtning.
-
-## Kandidater
-
-### DMI, danska oceanografiska observationer
-- Vattenstånd och vattentemperatur var 10:e minut. OGC API, ingen nyckel sedan 2 december 2025.
-- Vind används sedan 2026-11-24 (`scripts/fetch_dmi.py vind`): väderstationen 06183 Drogden fyr, `opendataapi.dmi.dk/v2/metObs`, parametrarna `wind_speed` och `wind_dir` (tiominutersmedel, riktning varifrån det blåser). Hämtas varje timme, en mätning per hel timme sparas. Laddas upp som fältet `vind` i `current.json`, ingen egen fil.
-- Licens: CC BY 4.0, kommersiellt tillåtet. Källa: DMI.
+### DMI, vind vid Drogden fyr
+- Väderstationen 06183 Drogden fyr, `opendataapi.dmi.dk/v2/metObs`, parametrarna `wind_speed` och `wind_dir` (tiominutersmedel, riktning varifrån det blåser). Används sedan 2026-11-24 (`scripts/fetch_dmi.py vind`).
+- Hämtas varje timme, en mätning per hel timme sparas. Publiceras som fältet `vind` i `current.json`, ingen egen fil.
+- Ingen API-nyckel sedan 2 december 2025. Licens: CC BY 4.0, kommersiellt tillåtet. Källa: DMI.
 
 ### DMI, prognos från havsmodellen DKSS
-- Undersökt 2026-11-24, används för prognosen i Ström-kortet (`scripts/fetch_dmi.py`).
+- Används sedan 2026-11-24 för prognosen i Ström-kortet (`scripts/fetch_dmi.py`).
 - `opendataapi.dmi.dk/v1/forecastedr`, OGC EDR. Svarade utan API-nyckel 2026-11-24. Samlingen `dkss_idw` (inre danska farvatten) täcker Öresund. Fråga per punkt: `/collections/dkss_idw/position?coords=POINT(lon lat)&parameter-name=...&crs=crs84&f=GeoJSON`.
 - Timvärden cirka fem dygn framåt: vattenstånd (`sea-mean-deviation`, m), ström (`current-u`, `current-v` i m/s, öst och nord, plus per djup), salthalt, vattentemperatur per djup, vind (`wind-u`, `wind-v`).
 - Modellens punkt vid Viken (12,5792 E) ligger på land, 12,56 E 56,14 N fungerar.
@@ -57,12 +48,28 @@ Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsi
 - Modellen körs 00, 06, 12 och 18 UTC, klar cirka 3 timmar 20 minuter efter start. Workflowen hämtar en gång per körning.
 - Bedömning: passar som prognos för strömmens riktning (lutningens tecken och storlek), inte för fart. Ingen betygsättning.
 
-### Copernicus Marine
-- Klorofyll från satellit, biogeokemiska modeller (syre, näring, pH, siktdjup) för Östersjön.
-- Fritt för alla syften, även kommersiellt, kräver konto. Licensen läst 2026-11-24, se docs/beslut.md.
-- Källangivelse för egna produkter: "Generated using E.U. Copernicus Marine Service Information".
-- Används för klarhet (KD490) sedan 2026-11-24, samma produkter, dataset `cmems_obs-oc_bal_bgc-transp_my_l3-olci-300m_P1D` och `cmems_obs-oc_bal_bgc-transp_nrt_l3-olci-300m_P1D`. Visas som djupet där ljuset halverats, ln 2 / KD490.
-- Används för klorofyll vid ytan (`scripts/fetch_copernicus.py`): `OCEANCOLOUR_BAL_BGC_L3_NRT_009_131` (DOI 10.48670/moi-00294) för senaste dygnen och `OCEANCOLOUR_BAL_BGC_L3_MY_009_133` (DOI 10.48670/moi-00296) för normalspannet, båda Sentinel-3 OLCI 300 m. Inloggning i GitHub Actions via `COPERNICUSMARINE_SERVICE_USERNAME` och `COPERNICUSMARINE_SERVICE_PASSWORD`.
+### Copernicus Marine (klorofyll och klarhet)
+- Används för klorofyll vid ytan och klarhet (KD490) sedan 2026-11 (`scripts/fetch_copernicus.py`), en gång per dygn.
+- Fritt för alla syften, även kommersiellt, kräver konto.
+- Klarhet: samma produkter som klorofyll, dataset `cmems_obs-oc_bal_bgc-transp_my_l3-olci-300m_P1D` och `cmems_obs-oc_bal_bgc-transp_nrt_l3-olci-300m_P1D`. Visas som djupet där ljuset halverats, ln 2 / KD490.
+- Kortet följer periodväljaren. Dygn visar senaste molnfria dygnet om det är högst 14 dygn gammalt, annars inget värde. Vecka, månad och år räknar molnfria dygn i perioden mot det normala, som salthalt. Värdena ritas som prickar, eftersom en linje skulle dras över molnluckor och vintern.
+- Dygnsvärde = median av pixlarna i en ruta på cirka 6 x 6 km kring Flinten 7 (55,56 till 55,62 N, 12,79 till 12,90 E, söder om Saltholm). Dygn där färre än 25 % av vattenpixlarna har värde räknas som saknade, så att några pixlar vid en molnkant inte blir dygnets värde. Gränsen är vår egen. Normalspann p10 till p90 inom +-7 dygn, basår 2017 till 2025, bara om minst 10 dygn finns bakom. Har MY och NRT samma dygn används MY.
+- Bara mars till oktober. Jämfört med vattenproven från Klagshamn i SHARK (månadsmedianer 2017 till 2023) ligger satellitvärdet 1,2 till 2,6 gånger högre mars till november, men 8 till 9 gånger högre i december och januari. Från november till början av februari står solen så lågt vid 55,6 N att satellitens tolkning inte håller. Sidan säger därför att klorofyll från satellit saknas på vintern i stället för att visa ett värde. Att satellitvärdet ligger högre än proverna även resten av året är ytterligare ett skäl att inte jämföra det med HaV:s gränser. Hämtas en gång per dygn i samma workflow, ett fel där stoppar inte SMHI-datat. Resultatet `data/klorofyll.json` publiceras bredvid `current.json`.
+- Datasetet för normalspannet är `cmems_obs-oc_bal_bgc-plankton_my_l3-olci-300m_P1D-m` (OLCI från april 2016, kontrollerat 2026-11-23). NRT-datasetet `cmems_obs-oc_bal_bgc-plankton_nrt_l3-olci-300m_P1D` hade 2026-11-12 till 2026-11-22.
+- Värdet just nu: `OCEANCOLOUR_BAL_BGC_L3_NRT_009_131` (DOI 10.48670/moi-00294). Dagligen, cirka 1 dygn efter, 300 m, Sentinel-3 OLCI. Sparar bara senaste veckorna.
+- Normalspann: `OCEANCOLOUR_BAL_BGC_L3_MY_009_133` (DOI 10.48670/moi-00296), dagligen sedan 1997. OLCI-varianten används för att matcha dagsprodukten.
+- Valdes bort: `009_202` (Sentinel-2, bara 20 km kustzon, fler molnluckor) och `009_208` (cirka 50 dygn efter).
+- Satellitvärdet gäller ytan, inte botten på 8 m. Mulna dagar ger inget värde, hur ofta över Öresund är okänt.
+- Kräver konto (gratis). Registreringen på data.marine.copernicus.eu/register gav fel 2026-11-23, men gick via marine.copernicus.eu. Inloggningen läggs som `COPERNICUSMARINE_SERVICE_USERNAME` och `COPERNICUSMARINE_SERVICE_PASSWORD` i GitHub Actions. Hämtas med Python-paketet `copernicusmarine` i ett eget skript, så att `fetch_smhi.py` kan behålla bara standardbiblioteket.
+- Källangivelse enligt Copernicus: "Generated using E.U. Copernicus Marine Service Information" plus DOI-länkarna. Licensavtalet går före hjälpsidorna, se nedan.
+- Licensen läst 2026-11-24 (marine.copernicus.eu/user-corner/service-commitments-and-licence, texten saknar datum och kan ändras när som helst). Gratis, bearbetade produkter får spridas för alla syften, även kommersiellt (2.2 b). Bearbetat kräver texten "Generated using E.U. Copernicus Marine Service Information" plus DOI-länkarna, synligt på startsidan eller sidan med datat (2.4 a). Sidfoten uppfyller det. Inga garantier, fransk lag. Öppna frågor till Copernicus support: om ett konto på servern som hämtar åt en publik sida räknas som att dela inloggningen (SLA 2.7 säger att inloggningen är personlig), och om 2.6 om spårbarhet kräver något av oss. Tjänsten är gratis till 30 juni 2028 enligt licensen, sedan oklart.
+- Varför inget betyg: HaV:s klassning av klorofyll bygger på sommarmedel över flera år från provtagning, inte på enskilda dygn. Ett dagsbetyg mot de gränserna vore att hitta på vetenskap (princip 2). Därför beskrivs dagens värde mot eget normalspann utan betyg, som salthalt. Ett årligt betyg på sommarmedlet kan läggas till när gränserna är kontrollerade.
+- Finns även men används inte: biogeokemiska modeller (syre, näring, pH, siktdjup) för Östersjön.
+
+### HELCOM, AIS-passager (sjöfart)
+- Lager "AIS passage line crossings by ship type", `maps.helcom.fi/arcgis/rest/services/MADS/Shipping/MapServer/0`, linjen som heter "Drogden" men går Stevns till Falsterbo (södra infarten). Per år och typ (last, passagerare, tank, övrigt, totalt) 2006 till 2020. Uppdateras inte längre.
+- Licens enligt metadataposten (`metadata.helcom.fi`, post 4987669b-262e-46ef-8800-3ccfb3b93313): fri att använda med källangivelse, ingen begränsning av allmän åtkomst. Källangivelse enligt HELCOM: "[Datamängd], [år]. HELCOM Map and Data Service. https://maps.helcom.fi".
+- Siffrorna ligger statiskt i `app/index.html` (konstanten `SHIPS`). Ingen hämtning. Kartan använder samma siffror för antal och typer av illustrerade fartyg.
 
 ### HELCOM, oljeutsläpp från flygövervakning
 - Undersökt 2026-11-23. Används sedan 2026-11-24 för kortet Oljeutsläpp (`scripts/fetch_helcom_oil.py`, körs för hand en gång per år, resultatet `app/olja.json` checkas in).
@@ -74,6 +81,17 @@ Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsi
 - Antalet beror på hur mycket som flygs, flygtimmarna har minskat enligt HELCOM. Färre fynd behöver inte betyda färre utsläpp.
 - Licens: HELCOM anger CC BY för MADS men varnar för att vissa lager kommer från andra källor. Lagrets metadata (läst 2026-11-24) saknar licenstext. Datat sammanställs av HELCOM själva från ländernas flygövervakning, så MADS-licensen bedöms gälla. Bekräfta med HELCOM om det blir viktigt. Källangivelse enligt HELCOM: "[Datamängd], [år]. HELCOM Map and Data Service. https://maps.helcom.fi".
 - Bedömning: tryck, inte tillstånd. Passar som årsvis bakgrund ("X observerade utsläpp i fjol"), utan betyg.
+
+### OpenFreeMap och OpenStreetMap (kartan)
+- Baskartan på `/karta`: https://tiles.openfreemap.org, stilarna `dark` och `positron`, byggda på OpenStreetMap och OpenMapTiles. Kartan laddas direkt från besökarens webbläsare, med MapLibre GL JS från unpkg.
+- Den fria tjänsten (läst 2026-12-23): ingen nyckel, kommersiell användning tillåten, ingen gräns för antal anrop, ingen garanti för driften.
+- Källangivelsen visas nere till höger på kartan och under Om kartan. OpenStreetMaps egna brickor används inte, de är inte till för appar.
+- Brons läge är avläst ur OpenStreetMaps vägbana och ligger i `app/karta.html` (`BRIDGE`). Licens för OpenStreetMaps data: ODbL.
+
+## Undersökta, inte byggda
+
+### DMI, vattenstånd och vattentemperatur
+- Var 10:e minut. OGC API, ingen nyckel sedan 2 december 2025. Licens CC BY 4.0. Temperaturen mäts i hamnar och är inte standardiserad.
 
 ### HELCOM, undervattensbuller
 - Undersökt 2026-11-23, inget byggt.
@@ -91,6 +109,11 @@ Andra aktiva stationer i sundet: Malmö Hamn, Barsebäck, Landskrona Hamn, Helsi
 - Villkor: får användas kommersiellt och icke-kommersiellt, men inte så att det ser ut som att myndigheten står bakom. Villkorssidan är inte läst i sin helhet. Kontakten för AIS-data verkar ha flyttat till danska Beredskapsstyrelsen, kontrollera ägaren.
 - Den färdiga statistiken över passager genom Öresund slutar 2023 (sidan listar 2015 till 2023) och uppdateras inte längre. Rådatan ovan är aktuell.
 - Prövat 2026-11-23: att räkna fartyg i klass A som korsar en linje Dragør till Klagshamn tog cirka 20 s nedladdning och 30 s räkning per dygn och gav 60 fartyg för 2026-11-20. Ett normalspann kräver att minst ett års dygnsfiler räknas igenom (cirka 215 GB). Valdes bort till förmån för HELCOM:s årssiffra. Skriptet togs bort, upplägget finns här om sidan senare ska visa levande trafik.
+
+### Live-AIS, OpenWaters och aisstream.io
+- OpenWaters undersökt 2026-12-20: live AIS via websocket, gratisnivå 50 fartyg. Täckningen i Öresund är okänd. Villkoren beror på källan: frivilliga mottagare är ODbL, AISHub förbjuder att positioner lämnas vidare.
+- aisstream.io stänger 31 december 2026 enligt OpenWaters.
+- Bedömning: ingen av dem används. Testa OpenWaters mot Öresund och se vilka källor som dyker upp om kartan ska visa verkliga fartyg live.
 
 ### EMODnet Human Activities, fartygstäthet
 - Undersökt 2026-11-23, inget byggt.

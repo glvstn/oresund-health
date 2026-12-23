@@ -1,11 +1,12 @@
 {
   "name": "oresund-health",
   "private": true,
-  "description": "Hur mår Öresund. Statisk sida, data från SMHI via Python-skript.",
+  "description": "Hur mår Öresund. Statisk sajt med dashboard och karta, data hämtas med Python-skript.",
   "scripts": {
     "dev": "[ -e app/data ] || ln -s ../data app/data; [ -e data/current.json ] || python3 scripts/fetch_smhi.py; echo 'Öppna http://localhost:8000'; cd app && python3 -m http.server 8000",
     "data": "python3 scripts/fetch_smhi.py current",
     "data:all": "python3 scripts/fetch_smhi.py",
+    "dmi": "python3 scripts/fetch_dmi.py && python3 scripts/fetch_dmi.py vind",
     "naring": "python3 scripts/fetch_shark.py",
     "olja": "python3 scripts/fetch_helcom_oil.py"
   }

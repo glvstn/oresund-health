@@ -35,6 +35,16 @@
 
 Värden under rapporteringsgränsen räknas som halva gränsen.
 
+### HaV:s gränser för klorofyll och näringsämnen
+
+Läst ur HVMFS 2019:25, bilaga 4 tabell 3.4 och bilaga 5 tabell 2.2 till 2.7, 2026-11-23. SHARK placerar Klagshamn i typ 7, Skånes kustvatten (vattenförekomsten S Öresunds kustvatten). Typ 6 är Öresunds kustvatten. Vilken typ som gäller vid Flinten är inte kontrollerat.
+
+- Gränserna gäller medelvärden över minst tre år från månadsvis provtagning i ytvattnet (0 till 10 m), inte enskilda prov. Näringsämnen bedöms på vinter (dec till mars för typ 6, dec till feb för typ 7) och sommar (juni till aug för typ 6, juli till aug för typ 7). Klorofyll på sommarhalter.
+- EK = referensvärde delat med uppmätt värde. Referensvärdet beror på salthalten.
+- God/Måttlig i µmol/l vid salthalt 15 (typ 6 / typ 7): totalkväve vinter 22,1 / 20,2, DIN vinter 3,4 / 3,4, totalfosfor vinter 0,80 / 0,72, DIP vinter 0,51 / 0,40, totalkväve sommar 17,2 / 19,5, totalfosfor sommar 0,49 / 0,40. Klorofyll sommar 1,59 / 1,94 µg/l.
+- Osäkert: tabell 3.4 markerar med grått vilka typer som ska salthaltskorrigeras för klorofyll. Färgen syns inte i textutdraget.
+- Slutsats: passar som årsstatus, inte som läget nu.
+
 ## Påverkan (beskrivs, betygsätts aldrig)
 
 | Mått | Beskrivning |
@@ -52,8 +62,16 @@ Varje timme räknas en gång. Överlappar arkivet och senaste dygnet går SMHI:s
 
 Basår: temperatur och salthalt 2017 till 2025, ström 2009 till 2025, vattenstånd 1996 till 2025 (30 år, så landhöjning och havsnivåhöjning inte snedvrider för mycket), syre 2024 till 2025 (för kort, därför fasta gränser).
 
+## Kartan (`/karta`, betygsätter ingenting)
+
+| Lager | Läge | Hur det räknas |
+|---|---|---|
+| Mätpunkter | Uppmätt | Senaste värdet per station. Flinten 16 får färg efter syrets gränser ovan |
+| Vattnets flöde | Illustrerat | Riktning och takt ur Skanör minus Viken, timme för timme senaste dygnet. Under 5 cm nästan stilla, inget flöde om mätningen är äldre än 6 timmar. Linjerna är inte en strömmodell |
+| Fartyg | Illustrerat | Femton fartyg med HELCOM:s andelar per typ 2020. Femton är vårt eget antagande: 78 passager per dygn och cirka fem timmar per passage |
+
 ## Kandidater
 
-- Klorofyll och siktdjup (Klarhet), Copernicus eller SHARK.
-- Näringsämnen, kväve och fosfor, SHARK.
-- Biologi: fisk, tumlare, ålgräs, som årstrend.
+- Längre syrehistorik ur SHARK, för ett normalspann.
+- Skiktning, skillnaden mellan ytsalt och bottensalt.
+- Biologi: fisk, bottenfauna, tumlare, ålgräs, som årstrend.
