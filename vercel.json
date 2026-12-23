@@ -7,20 +7,25 @@
   "rewrites": [
     {
       "source": "/data/current.json",
-      "destination": "https://qxtjo5ouutomqllw.public.blob.vercel-storage.com/oresund/current.json"
+      "destination": "https://raw.githubusercontent.com/glvstn/oresund-health/data/current.json"
     },
     {
       "source": "/data/klorofyll.json",
-      "destination": "https://qxtjo5ouutomqllw.public.blob.vercel-storage.com/oresund/klorofyll.json"
+      "destination": "https://raw.githubusercontent.com/glvstn/oresund-health/data/klorofyll.json"
     },
     {
       "source": "/data/prognos.json",
-      "destination": "https://qxtjo5ouutomqllw.public.blob.vercel-storage.com/oresund/prognos.json"
+      "destination": "https://raw.githubusercontent.com/glvstn/oresund-health/data/prognos.json"
     },
     {
       "source": "/data/klarhet.json",
-      "destination": "https://qxtjo5ouutomqllw.public.blob.vercel-storage.com/oresund/klarhet.json"
+      "destination": "https://raw.githubusercontent.com/glvstn/oresund-health/data/klarhet.json"
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "git": {
+    "deploymentEnabled": {
+      "data": false
+    }
+  }
 }

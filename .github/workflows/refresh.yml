@@ -1,16 +1,18 @@
-# Hämtar från SMHI och laddar upp data/current.json till Vercel Blob.
+# Hämtar från SMHI och publicerar datafilerna i grenen "data", där Vercel läser dem (se vercel.json).
 # Startas en gång i timmen (minut 17) av cron-job.org via workflow_dispatch, inte av GitHubs schema,
 # som aldrig startade. Ha inte båda igång, då kan SMHI få två anrop samma timme. Se docs/beslut.md.
 # Arkivet (normalspann) hämtas bara en gång per dygn och cachas mellan körningarna.
 # Klorofyll och klarhet från Copernicus Marine hämtas en gång per dygn (data/klorofyll.json, data/klarhet.json, cachas).
-# Vind vid Drogden fyr från DMI hämtas varje körning och läggs in i current.json vid uppladdningen.
+# Vind vid Drogden fyr från DMI hämtas varje körning och läggs in i current.json vid publiceringen.
 # Strömprognos från DMI hämtas en gång per modellkörning (fyra per dygn, klar cirka 3 h 20 min efter start).
-# Hemligheter som krävs: BLOB_READ_WRITE_TOKEN (från Vercel-projektets Blob-store),
-# COPERNICUSMARINE_SERVICE_USERNAME och COPERNICUSMARINE_SERVICE_PASSWORD.
+# Hemligheter som krävs: COPERNICUSMARINE_SERVICE_USERNAME och COPERNICUSMARINE_SERVICE_PASSWORD.
 name: Hämta från SMHI
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write   # för att skriva till grenen data
 
 concurrency:
   group: refresh
@@ -84,15 +86,5 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_dmi.py vind
 
-      - name: Ladda upp till Vercel Blob
-        env:
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-          CHL_FRESH: ${{ steps.chl.outputs.cache-hit != 'true' }}
-          FC_FRESH: ${{ steps.fc.outputs.cache-hit != 'true' }}
-        # Bara filer som hämtats i denna körning laddas upp, filer ur cachen finns redan i Blob.
-        run: |
-          extra=""
-          [ "$CHL_FRESH" = "true" ] && extra="$extra klorofyll.json klarhet.json"
-          [ "$FC_FRESH" = "true" ] && extra="$extra prognos.json"
-          npm install --no-save --no-package-lock --silent @vercel/blob@2.9.0
-          node scripts/upload_blob.mjs $extra
+      - name: Publicera i grenen data
+        run: bash scripts/publish_data.sh

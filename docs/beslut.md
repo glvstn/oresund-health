@@ -2,6 +2,10 @@
 
 Nyast överst. Varje beslut: vad, varför, och vad det påverkar.
 
+## 2026-12-23
+
+- **Datat ligger i grenen `data` på GitHub, inte i Vercel Blob.** Blobs gratisnivå tog slut den 23 december och storen blockerades. Enligt Vercels villkor varar det i 30 dagar. GitHub Actions skriver nu filerna till en egen gren som bara har en commit och skrivs över varje timme, och Vercel hämtar dem via raw.githubusercontent.com. Ingen månadsgräns för antal uppdateringar, men repot måste vara publikt. GitHub cachar filerna i cirka 5 minuter. Vercel bygger inte grenen (`git.deploymentEnabled`). Ersätter Blob i besluten från 2026-11-23 och 2026-12-06.
+
 ## 2026-12-21
 
 - **Kartan blir en egen sida, `/karta`, ett test och inte en del av dashboarden.** Inspirerad av Living Stockholm men mycket enklare: en 2D-karta över sundet som visar var datakällorna mäter, vattenflödet och fartygstrafiken. Inte byggd för naturum, bara för att pröva idén. Dashboarden ändras inte och länkar till kartan först när den håller.

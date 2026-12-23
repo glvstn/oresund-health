@@ -1145,7 +1145,7 @@ footer { color: var(--note); font-size: 13px; padding: 0 4px; }
     .then((d) => { state = toPercent(d); vind = d.vind ?? null; render(); })
     .catch(() => fail('Mätningarna gick inte att läsa just nu. Försök igen om en stund.'));
 
-  // En öppen flik frågar vår egen cache (Vercel Blob, aldrig SMHI) efter ny data. Uppladdningen startar xx:17
+  // En öppen flik frågar vår egen kopia (grenen data på GitHub, aldrig SMHI) efter ny data. Hämtningen startar xx:17
   // (se refresh.yml), så fliken frågar xx:25 och, om körningen var sen, xx:45. Dessutom när fliken blir synlig igen.
   // Bara om hämtningen är nyare än den som visas ritas sidan om med nytt data, annars uppdateras bara åldern.
   const CHECK_MINUTES = [25, 45];
